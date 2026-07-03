@@ -15,7 +15,7 @@ export interface NavItemWithChildren extends NavItem {
 }
 
 // Testimonials
-export type TestimonialType = "hirer" | "freelancer";
+export type TestimonialType = "client" | "provider";
 
 export interface Testimonial {
   id: string;
@@ -25,7 +25,7 @@ export interface Testimonial {
   avatar: string;
   content: string;
   rating?: number;
-  type?: TestimonialType; // NEW: Distinguish between hirer and freelancer testimonials
+  type?: TestimonialType; // Distinguish between client and provider testimonials
 }
 
 // Features
@@ -39,7 +39,7 @@ export interface Feature {
 }
 
 // FAQ
-export type FAQCategory = "general" | "hirers" | "freelancers" | "privacy";
+export type FAQCategory = "general" | "clients" | "providers" | "privacy";
 
 export interface FAQItem {
   id: string;
@@ -68,16 +68,16 @@ export interface Stat {
 }
 
 // Waitlist
-export type WaitlistUserType = "hirer" | "freelancer";
+export type WaitlistUserType = "client" | "provider";
 
 export interface WaitlistFormData {
   email: string;
   name?: string;
-  userType?: WaitlistUserType; // NEW: Distinguish between hirers and freelancers
+  userType?: WaitlistUserType; // Distinguish between clients and providers
   company?: string;
   role?: string;
-  skills?: string; // NEW: For freelancers
-  hourlyRate?: string; // NEW: For freelancers
+  skills?: string; // For providers
+  hourlyRate?: string; // For providers
   lookingFor?: string; // NEW: What they're looking for
   companySize?: string;
   challenge?: string;
