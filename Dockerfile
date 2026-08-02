@@ -1,9 +1,13 @@
-FROM node:20-alpine AS base
+# Debian (glibc), not Alpine (musl), and Node 22 to match the packed
+# single-container image that assembles this app by copying node_modules and the
+# standalone build out of this image. `sharp` ships prebuilt native binaries that
+# are specific to BOTH the libc family and the Node ABI major, so an
+# Alpine/Node-20 build cannot be copied into a Debian/Node-22 runtime — it builds
+# fine and then fails to load at runtime.
+FROM node:22-bookworm-slim AS base
 
 # Install dependencies only when needed
 FROM base AS deps
-# Check https://github.com/nodejs/docker-node/tree/b4117f9333da4138b03a546ec926ef50a31506c3#nodealpine to understand why libc6-compat might be needed.
-RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
 # Copy package files
@@ -32,8 +36,8 @@ ENV NODE_ENV=production
 # Uncomment the following line in case you want to disable telemetry during runtime.
 ENV NEXT_TELEMETRY_DISABLED=1
 
-RUN addgroup --system --gid 1001 nodejs
-RUN adduser --system --uid 1001 nextjs
+RUN groupadd --system --gid 1001 nodejs && \
+    useradd --system --uid 1001 --gid nodejs nextjs
 
 COPY --from=builder /app/public ./public
 
